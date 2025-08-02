@@ -1,0 +1,26 @@
+<h2>Consulta de Estoque</h2>
+
+<div class="stock-check">
+  <form (ngSubmit)="onCheckStock()">
+    <label for="productId">ID do Produto:</label>
+    <input type="number" id="productId" [(ngModel)]="productId" name="productId" required>
+    <button type="submit">Consultar</button>
+  </form>
+
+  <div *ngIf="stockResponse" class="results">
+    <h3>Detalhes do Estoque</h3>
+    <p class="status-message" [ngClass]="{'low-stock': stockResponse.estoqueBaixo}">
+      {{ stockResponse.mensagem }}
+    </p>
+
+    <div *ngIf="stockResponse.produto" class="product-details">
+      <p><strong>Nome:</strong> {{ stockResponse.produto.nome }}</p>
+      <p><strong>Quantidade em Estoque:</strong> {{ stockResponse.produto.quantidadeEmEstoque }}</p>
+      <p><strong>Limite Mínimo:</strong> {{ stockResponse.produto.limiteMinimoEstoque }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <p><strong>Erro:</strong> {{ errorMessage }}</p>
+  </div>
+</div>
